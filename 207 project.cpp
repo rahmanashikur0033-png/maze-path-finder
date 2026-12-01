@@ -1,6 +1,3 @@
-// Maze path finder: linked-list STACK (DFS) with validated user input
-// Allowed input characters only:  *  open   #  wall   s  start (once)   e  end (once)
-// Path is drawn with '+'
 #include <iostream>
 #include <vector>
 #include <string>
@@ -74,7 +71,7 @@ bool readInt(const string& prompt, int& out) {
     while (true) {
         cout << prompt;
         string line;
-        if (!getline(cin, line)) return false;      // EOF
+        if (!getline(cin, line)) return false;    
         try {
             size_t used;
             int v = stoi(line, &used);
@@ -84,7 +81,7 @@ bool readInt(const string& prompt, int& out) {
     }
 }
 
-// Reads one validated maze. Returns false only if input ends (EOF).
+
 bool readMaze(vector<string>& maze) {
     int R, C;
     if (!readInt("Rows: ", R) || !readInt("Columns: ", C)) return false;
